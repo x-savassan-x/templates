@@ -1,0 +1,111 @@
+{
+    "version": 10,
+    "configurePresets": [
+        {
+            "name": "clang",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++"
+            }
+        },
+        {
+            "name": "gcc",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "gcc",
+                "CMAKE_CXX_COMPILER": "g++"
+            }
+        },
+        {
+            "name": "ninja",
+            "hidden": true,
+            "generator": "Ninja"
+        },
+        {
+            "name": "vcpkg",
+            "hidden": true,
+            "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+        },
+        {
+            "name": "base",
+            "hidden": true,
+            "inherits": [
+                "ninja",
+                "vcpkg"
+            ],
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install/${presetName}"
+        },
+        {
+            "name": "debug-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "release-base",
+            "hidden": true,
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "debug-clang",
+            "inherits": [
+                "debug-base",
+                "clang"
+            ],
+            "displayName": "Debug-Clang"
+        },
+        {
+            "name": "release-clang",
+            "inherits": [
+                "release-base",
+                "clang"
+            ],
+            "displayName": "Release-Clang"
+        },
+        {
+            "name": "debug-gcc",
+            "inherits": [
+                "debug-base",
+                "gcc"
+            ],
+            "displayName": "Debug-GCC"
+        },
+        {
+            "name": "release-gcc",
+            "inherits": [
+                "release-base",
+                "gcc"
+            ],
+            "displayName": "Release-GCC"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "debug-clang",
+            "displayName": "Debug-Clang",
+            "configurePreset": "debug-clang"
+        },
+        {
+            "name": "release-clang",
+            "displayName": "Release-Clang",
+            "configurePreset": "release-clang"
+        },
+        {
+            "name": "debug-gcc",
+            "displayName": "Debug-GCC",
+            "configurePreset": "debug-gcc"
+        },
+        {
+            "name": "release-gcc",
+            "displayName": "Release-GCC",
+            "configurePreset": "release-gcc"
+        }
+    ]
+}

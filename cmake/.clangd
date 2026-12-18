@@ -1,0 +1,59 @@
+CompileFlags:
+  # Add: []
+  # Remove: []
+  CompilationDatabase: build
+  # Compiler: clang++
+  # BuiltinHeaders: Clangd
+# -------------------------
+
+# Index:
+# Background: Build
+# External:
+#   File: /abs/path/to/an/index.idx
+#   # OR
+#   Server: index.server.com:50051
+#   MountPoint: /files/under/this/project/
+# StandardLibrary: true
+# -------------------------
+
+# Style:
+#   FullyQualifiedNamespaces: []
+#   QuotedHeaders: []
+#   AngledHeaders: []
+# -------------------------
+
+Diagnostics:
+  # Suppress: []
+  # UnusedIncludes: Strict
+  MissingIncludes: Strict
+# -------------------------
+
+Completion:
+  # AllScopes: Yes
+  ArgumentLists: Delimiters
+  # HeaderInsertion: IWYU
+  # CodePatterns: All
+# -------------------------
+
+InlayHints:
+  # Enabled: true
+  # ParameterNames: true
+  DeducedTypes: false
+  # Designators: true
+  # BlockEnd: false
+  # DefaultArguments: false
+  TypeNameLimit: 0
+# -------------------------
+
+# Hover:
+#   ShowAKA: false
+#   MacroContentLimit: 0
+# -------------------------
+
+# SemanticTokens:
+#   DisabledKinds: []
+#   DisabledModifiers: []
+# -------------------------
+
+# Documentation:
+#   CommentFormat: Doxygen

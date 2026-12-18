@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "project-name",
+  "version": "0.1.0",
+  "dependencies": [],
+  "builtin-baseline": "7281d8d64321f945f296e696d8561f68c8186c67"
+}

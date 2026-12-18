@@ -1,0 +1,25 @@
+[project]
+name = "project-name"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    # Add packages with: uv add <package>
+    # "python-dotenv",
+]
+
+[dependency-groups]
+dev = ["ipykernel", "ipywidgets"]
+
+# [tool.uv.sources]
+# torch = { index = "pytorch" }
+
+# [[tool.uv.index]]
+# name = "pytorch"
+# url = "https://download.pytorch.org/whl/cu130"
+# explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
